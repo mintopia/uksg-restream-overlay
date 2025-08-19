@@ -1,0 +1,66 @@
+services:
+  overlay:
+    image: ghcr.io/mintopia/uksg-restream-overlay:develop
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      - redis
+      - database
+    volumes:
+      - ./logs:/app/storage/logs
+      - ./public:/app/storage/public
+
+  redis:
+    image: redis:6.2.6
+    restart: unless-stopped
+
+  database:
+    image: mariadb:10.5-focal
+    env_file: .env.mariadb.example
+    restart: unless-stopped
+    volumes:
+      - ./database:/var/lib/mysql
+
+  worker:
+    image: ghcr.io/mintopia/uksg-restream-overlay:develop
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - database
+      - redis
+    volumes:
+      - ./logs:/app/storage/logs
+      - ./public:/app/storage/public
+    entrypoint: [ "php", "artisan", "queue:work" ]
+    healthcheck:
+        disable: true
+
+
+  reverb:
+    image: ghcr.io/mintopia/uksg-restream-overlay:develop
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - database
+      - redis
+    volumes:
+      - ./logs:/app/storage/logs
+      - ./public:/app/storage/public
+    entrypoint: [ "php", "artisan", "reverb:start", "--host=0.0.0.0", "--debug", "--port=80" ]
+    healthcheck:
+      disable: true
+
+  artisan:
+    image: ghcr.io/mintopia/uksg-restream-overlay:develop
+    profiles:
+      - artisan
+    env_file: .env
+    depends_on:
+      - database
+      - redis
+    volumes:
+      - ./logs:/app/storage/logs
+      - ./public:/app/storage/public
+    entrypoint: [ "php", "artisan" ]
+    healthcheck:
+      disable: true

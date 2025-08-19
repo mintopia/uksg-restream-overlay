@@ -1,0 +1,96 @@
+@font-face {
+    font-family: 'Metropolis Regular';
+    font-style: normal;
+    font-weight: normal;
+    src: local('Metropolis Regular'), url('fonts/Metropolis-Regular.woff') format('woff');
+}
+@font-face {
+    font-family: 'Metropolis Medium';
+    font-style: normal;
+    font-weight: normal;
+    src: local('Metropolis Medium'), url('fonts/Metropolis-Medium.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'Metropolis Semi Bold';
+    font-style: normal;
+    font-weight: normal;
+    src: local('Metropolis Semi Bold'), url('fonts/Metropolis-SemiBold.woff') format('woff');
+}
+
+
+@font-face {
+    font-family: 'Metropolis Bold';
+    font-style: normal;
+    font-weight: normal;
+    src: local('Metropolis Bold'), url('fonts/Metropolis-Bold.woff') format('woff');
+}
+
+body, html {
+    background-color: transparent;
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    font-family: 'Metropolis Semi Bold', sans-serif;
+    font-size: 22pt;
+}
+#container {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: url('img/background.png');
+    background-repeat: no-repeat;
+}
+
+.pronouns {
+    position: absolute;
+    bottom: 5px;
+    right: 6px;
+    padding: 2px;
+    font-size: 16px;
+    text-transform: uppercase;
+    width: auto;
+    text-align: right;
+    background-color: #297ec8;
+}
+
+
+#host {
+    position: absolute;
+    left: 253px;
+    top: 5px;
+    width: 364px;
+    height: 53px;
+    background-image: url('img/names.png');
+    background-position: -253px -5px;
+    padding-left: 118px;
+    padding-top: 22px;
+}
+
+
+#comm1 {
+    position: absolute;
+    left: 808px;
+    top: 5px;
+    width: 364px;
+    height: 53px;
+    background-image: url('img/names.png');
+    background-position: -808px -5px;
+    padding-left: 118px;
+    padding-top: 22px;
+}
+
+#comm2 {
+    position: absolute;
+    left: 1364px;
+    top: 5px;
+    width: 364px;
+    height: 53px;
+    background-image: url('img/names.png');
+    background-position: -1364px -5px;
+    padding-left: 118px;
+    padding-top: 22px;
+}
